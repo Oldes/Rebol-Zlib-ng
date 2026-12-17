@@ -71,13 +71,13 @@ jobs:
       run: ./siskin Rebol-Zlib-ng.nest cmake-zlib-ng-arm64
 
     - name: "[BUILD] Rebol/Zlib-ng extension x64"
-      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-windows-x64.rebx --msvc zlib-ng-x64
+      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-windows-x64.rebx --msvc zlib-ng-x64.rebx
 
     - name: "[BUILD] Rebol/Zlib-ng extension x86"
-      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-windows-x86.rebx --msvc zlib-ng-x86
+      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-windows-x86.rebx --msvc zlib-ng-x86.rebx
 
     - name: "[BUILD] Rebol/Zlib-ng extension arm64"
-      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-windows-arm64.rebx --msvc zlib-ng-arm64
+      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-windows-arm64.rebx --msvc zlib-ng-arm64.rebx
 
     - name: "[TEST] ci-test.r3 (x64)"
       run: ./siskin --script ci-test.r3
@@ -98,13 +98,13 @@ jobs:
       run: ./siskin Rebol-Zlib-ng.nest cmake-zlib-ng-shared-arm64
 
     - name: "[BUILD] Rebol/Zlib-ng shared extension x64"
-      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-shared-windows-x64.rebx --msvc zlib-ng-shared-x64
+      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-shared-windows-x64.rebx --msvc zlib-ng-shared-x64.rebx
 
     - name: "[BUILD] Rebol/Zlib-ng shared extension x86"
-      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-shared-windows-x86.rebx --msvc zlib-ng-shared-x86
+      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-shared-windows-x86.rebx --msvc zlib-ng-shared-x86.rebx
 
     - name: "[BUILD] Rebol/Zlib-ng shared extension arm64"
-      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-shared-windows-arm64.rebx --msvc zlib-ng-shared-arm64
+      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-shared-windows-arm64.rebx --msvc zlib-ng-shared-arm64.rebx
 
     - name: "[TEST] ci-test.r3 --shared (x64)"
       shell: pwsh
@@ -180,10 +180,10 @@ jobs:
       run: ./siskin Rebol-Zlib-ng.nest cmake-zlib-ng-x86
 
     - name: "[BUILD] Rebol/Zlib-ng extension x64"
-      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-linux-x64.rebx --gzip zlib-ng-x64
+      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-linux-x64.rebx --gzip zlib-ng-x64.rebx
 
     - name: "[BUILD] Rebol/Zlib-ng extension x86"
-      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-linux-x86.rebx --gzip zlib-ng-x86
+      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-linux-x86.rebx --gzip zlib-ng-x86.rebx
 
     - name: "[TEST] ci-test.r3 (x64)"
       run: ./siskin --script ci-test.r3
@@ -197,10 +197,10 @@ jobs:
       run: ./siskin Rebol-Zlib-ng.nest cmake-zlib-ng-shared-x86
 
     - name: "[BUILD] Rebol/Zlib-ng shared extension x64"
-      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-shared-linux-x64.rebx --gzip zlib-ng-shared-x64
+      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-shared-linux-x64.rebx --gzip zlib-ng-shared-x64.rebx
 
     - name: "[BUILD] Rebol/Zlib-ng shared extension x86"
-      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-shared-linux-x86.rebx --gzip zlib-ng-shared-x86
+      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-shared-linux-x86.rebx --gzip zlib-ng-shared-x86.rebx
 
     - name: "[TEST] ci-test.r3 --shared (x64)"
       run: LD_LIBRARY_PATH=${{ env.SISKIN_INSTALL }}/x64/lib ./siskin --script ci-test.r3 --shared
@@ -253,10 +253,10 @@ jobs:
       run: ./siskin Rebol-Zlib-ng.nest cmake-zlib-ng-arm64
 
     - name: "[BUILD] Rebol/Zlib-ng extension x64"
-      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-macos-x64.rebx --gzip zlib-ng-x64
+      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-macos-x64.rebx --gzip zlib-ng-x64.rebx
 
     - name: "[BUILD] Rebol/Zlib-ng extension arm64"
-      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-macos-arm64.rebx --gzip zlib-ng-arm64
+      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-macos-arm64.rebx --gzip zlib-ng-arm64.rebx
 
     - name: "[TEST] ci-test.r3 (x64)"
       run: ./siskin-x64 --script ci-test.r3
@@ -273,10 +273,10 @@ jobs:
       run: ./siskin Rebol-Zlib-ng.nest cmake-zlib-ng-shared-arm64
 
     - name: "[BUILD] Rebol/Zlib-ng shared extension x64"
-      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-shared-macos-x64.rebx --gzip zlib-ng-shared-x64
+      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-shared-macos-x64.rebx --gzip zlib-ng-shared-x64.rebx
 
     - name: "[BUILD] Rebol/Zlib-ng shared extension arm64"
-      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-shared-macos-arm64.rebx --gzip zlib-ng-shared-arm64
+      run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-shared-macos-arm64.rebx --gzip zlib-ng-shared-arm64.rebx
 
     - name: "[TEST] ci-test.r3 --shared (x64)"
       run: DYLD_LIBRARY_PATH=${{ env.SISKIN_INSTALL }}/x64/lib ./siskin-x64 --script ci-test.r3 --shared

@@ -16,13 +16,13 @@ steps: [
 	install "32bit gcc" [gcc-multilib g++-multilib] only linux
 	cache  @zlib-ng
 	lib    "Static Zlib-ng library @ARCH@" %cmake-zlib-ng-@ARCH@
-	build  "Rebol/Zlib-ng extension @ARCH@" %zlib-ng-@ARCH@ %zlib-ng-@OS@-@ARCH@.rebx
+	build  "Rebol/Zlib-ng extension @ARCH@" %zlib-ng-@ARCH@.rebx %zlib-ng-@OS@-@ARCH@.rebx
 	test        %ci-test.r3            skip [windows-arm64 linux-x86]
 
 	lib    "Shared Zlib-ng library @ARCH@" %cmake-zlib-ng-shared-@ARCH@
-	build  "Rebol/Zlib-ng shared extension @ARCH@" %zlib-ng-shared-@ARCH@ %zlib-ng-shared-@OS@-@ARCH@.rebx
+	build  "Rebol/Zlib-ng shared extension @ARCH@" %zlib-ng-shared-@ARCH@.rebx %zlib-ng-shared-@OS@-@ARCH@.rebx
 	test/shared %ci-test.r3 "--shared" skip [windows-arm64 linux-x86]
-	
+
 	upload %*.rebx* skip windows
 	upload/as "unsigned" %*.rebx only windows id @upload-unsigned
 	uses "Sign with SignPath" "signpath/github-action-submit-signing-request@v2" [
