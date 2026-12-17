@@ -109,13 +109,13 @@ jobs:
     - name: "[TEST] ci-test.r3 --shared (x64)"
       shell: pwsh
       run: |
-        $env:PATH = "${{ env.SISKIN_INSTALL }}\x64\bin;$env:PATH"
+        $env:PATH = "${{ env.SISKIN_INSTALL }}\shared\x64\bin;$env:PATH"
         ./siskin --script ci-test.r3 --shared
 
     - name: "[TEST] ci-test.r3 --shared (x86)"
       shell: pwsh
       run: |
-        $env:PATH = "${{ env.SISKIN_INSTALL }}\x86\bin;$env:PATH"
+        $env:PATH = "${{ env.SISKIN_INSTALL }}\shared\x86\bin;$env:PATH"
         ./siskin-x86 --script ci-test.r3 --shared
 
     - id: upload-unsigned
@@ -203,7 +203,7 @@ jobs:
       run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-shared-linux-x86.rebx --gzip zlib-ng-shared-x86.rebx
 
     - name: "[TEST] ci-test.r3 --shared (x64)"
-      run: LD_LIBRARY_PATH=${{ env.SISKIN_INSTALL }}/x64/lib ./siskin --script ci-test.r3 --shared
+      run: LD_LIBRARY_PATH=${{ env.SISKIN_INSTALL }}/shared/x64/lib ./siskin --script ci-test.r3 --shared
 
     - uses: actions/upload-artifact@v6
       with:
@@ -279,10 +279,10 @@ jobs:
       run: ./siskin Rebol-Zlib-ng.nest -o build/zlib-ng-shared-macos-arm64.rebx --gzip zlib-ng-shared-arm64.rebx
 
     - name: "[TEST] ci-test.r3 --shared (x64)"
-      run: DYLD_LIBRARY_PATH=${{ env.SISKIN_INSTALL }}/x64/lib ./siskin-x64 --script ci-test.r3 --shared
+      run: DYLD_LIBRARY_PATH=${{ env.SISKIN_INSTALL }}/shared/x64/lib ./siskin-x64 --script ci-test.r3 --shared
 
     - name: "[TEST] ci-test.r3 --shared (arm64)"
-      run: DYLD_LIBRARY_PATH=${{ env.SISKIN_INSTALL }}/arm64/lib ./siskin --script ci-test.r3 --shared
+      run: DYLD_LIBRARY_PATH=${{ env.SISKIN_INSTALL }}/shared/arm64/lib ./siskin --script ci-test.r3 --shared
 
     - uses: actions/upload-artifact@v6
       with:
