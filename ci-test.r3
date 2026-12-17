@@ -15,7 +15,7 @@ if modules-dir: get-env 'REBOL_MODULES_DIR [
 ]
 
 ;- import the extension
-static?: not find args "--shared"
+static?: not find system/options/args "--shared"
 zng: import (either static? ['zlib-ng]['zlib-ng-shared])
 
 print as-yellow "Content of the module..."
